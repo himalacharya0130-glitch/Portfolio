@@ -6,279 +6,270 @@
 <title>Himal Acharya | Portfolio</title>
 <style>
   :root{
-    --bg:#0f0f1a;
-    --bg-alt:#15152b;
-    --accent:#7c5cff;
-    --accent2:#ff5cb3;
-    --text:#f1f1f8;
-    --muted:#a0a0c0;
+    --bg:#f7f5f2;
+    --panel:#ffffff;
+    --ink:#222222;
+    --muted:#6b6b6b;
+    --accent:#c9622b;
+    --border:#e4e0da;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family:Georgia, 'Times New Roman', serif;
     background:var(--bg);
-    color:var(--text);
-    line-height:1.6;
+    color:var(--ink);
+    display:flex;
+    min-height:100vh;
   }
   a{color:inherit;text-decoration:none;}
 
-  /* NAVBAR */
-  header{
+  /* SIDEBAR */
+  .sidebar{
+    width:280px;
+    background:var(--panel);
+    border-right:1px solid var(--border);
+    padding:50px 30px;
     position:fixed;
-    top:0;left:0;right:0;
+    top:0;left:0;bottom:0;
     display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:20px 8%;
-    background:rgba(15,15,26,0.85);
-    backdrop-filter:blur(8px);
-    z-index:1000;
+    flex-direction:column;
+    gap:40px;
   }
-  .logo{
-    font-size:1.4rem;
-    font-weight:700;
-    background:linear-gradient(90deg,var(--accent),var(--accent2));
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
+  .brand h1{
+    font-size:1.8rem;
+    letter-spacing:1px;
   }
-  nav ul{
-    display:flex;
-    list-style:none;
-    gap:30px;
-  }
-  nav ul li a{
+  .brand p{
+    margin-top:6px;
+    color:var(--accent);
     font-size:0.95rem;
+    font-style:italic;
+  }
+  .sidebar nav ul{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+  .sidebar nav ul li a{
+    font-size:1rem;
     color:var(--muted);
+    position:relative;
+    padding-left:14px;
     transition:color 0.3s;
   }
-  nav ul li a:hover{color:var(--accent2);}
-  .menu-toggle{display:none;flex-direction:column;cursor:pointer;gap:5px;}
-  .menu-toggle span{width:26px;height:3px;background:var(--text);border-radius:3px;}
+  .sidebar nav ul li a::before{
+    content:"—";
+    position:absolute;
+    left:0;
+    color:var(--accent);
+  }
+  .sidebar nav ul li a:hover{color:var(--ink);}
 
-  /* HERO */
-  .hero{
-    min-height:100vh;
+  .sidebar .sidebar-contact{
+    margin-top:auto;
+    font-size:0.85rem;
+    color:var(--muted);
+    line-height:1.8;
+  }
+  .sidebar .sidebar-contact a{color:var(--accent);}
+
+  /* MOBILE TOGGLE */
+  .menu-toggle{
+    display:none;
+    position:fixed;
+    top:20px;right:20px;
+    z-index:1100;
+    background:var(--ink);
+    color:#fff;
+    border:none;
+    padding:10px 14px;
+    border-radius:6px;
+    font-size:1.2rem;
+    cursor:pointer;
+  }
+
+  /* MAIN CONTENT */
+  .content{
+    margin-left:280px;
+    width:100%;
+    padding:60px 8%;
+  }
+  .block{
+    max-width:800px;
+    margin:0 auto 90px auto;
+  }
+  .block h2{
+    font-size:1.8rem;
+    margin-bottom:10px;
+    border-bottom:3px solid var(--accent);
+    display:inline-block;
+    padding-bottom:6px;
+  }
+  .block > p.lead{
+    color:var(--muted);
+    margin-top:20px;
+    font-size:1.1rem;
+    line-height:1.8;
+  }
+
+  .intro-block{
+    min-height:70vh;
     display:flex;
     flex-direction:column;
     justify-content:center;
-    align-items:center;
-    text-align:center;
-    padding:0 6%;
-    background:radial-gradient(circle at 30% 30%, rgba(124,92,255,0.25), transparent 60%),
-               radial-gradient(circle at 70% 70%, rgba(255,92,179,0.2), transparent 60%);
   }
-  .hero h1{
-    font-size:clamp(2.2rem,6vw,4rem);
-    margin-bottom:10px;
+  .intro-block h2{
+    font-size:2.6rem;
+    border:none;
   }
-  .hero h1 span{
-    background:linear-gradient(90deg,var(--accent),var(--accent2));
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
+  .intro-block .role{
+    color:var(--accent);
+    font-size:1.3rem;
+    margin-top:8px;
   }
-  .hero p{
-    color:var(--muted);
-    max-width:600px;
-    margin:10px auto 30px;
-    font-size:1.1rem;
-  }
-  .btn{
-    display:inline-block;
-    padding:14px 34px;
-    border-radius:50px;
-    background:linear-gradient(90deg,var(--accent),var(--accent2));
-    color:#fff;
-    font-weight:600;
-    box-shadow:0 8px 24px rgba(124,92,255,0.35);
-    transition:transform 0.3s;
-  }
-  .btn:hover{transform:translateY(-4px);}
 
-  /* SECTIONS */
-  section{
-    padding:100px 8%;
-    max-width:1100px;
-    margin:0 auto;
-  }
-  .section-title{
-    font-size:2.2rem;
-    margin-bottom:40px;
-    text-align:center;
-  }
-  .section-title span{color:var(--accent2);}
-
-  /* ABOUT */
-  .about-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:50px;
-    align-items:center;
-  }
-  .about-card{
-    background:var(--bg-alt);
-    padding:30px;
-    border-radius:16px;
-    border:1px solid rgba(255,255,255,0.05);
-  }
-  .about-card h3{margin-bottom:10px;color:var(--accent);}
-  .about-card p{color:var(--muted);}
-
-  /* EDUCATION */
-  .timeline{
-    display:flex;
-    flex-direction:column;
-    gap:25px;
-  }
-  .timeline-item{
-    background:var(--bg-alt);
-    border-left:4px solid var(--accent);
-    padding:22px 28px;
-    border-radius:10px;
-    transition:transform 0.3s;
-  }
-  .timeline-item:hover{transform:translateX(8px);}
-  .timeline-item h3{color:var(--text);font-size:1.2rem;}
-  .timeline-item p{color:var(--muted);margin-top:5px;}
-
-  /* SKILLS */
-  .skills-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-    gap:20px;
-  }
-  .skill-card{
-    background:var(--bg-alt);
-    padding:24px 10px;
-    text-align:center;
-    border-radius:14px;
-    font-weight:600;
-    border:1px solid rgba(255,255,255,0.05);
-    transition:border 0.3s;
-  }
-  .skill-card:hover{border-color:var(--accent2);}
-
-  /* CONTACT */
-  .contact-box{
-    background:var(--bg-alt);
-    padding:50px;
-    border-radius:20px;
-    text-align:center;
-  }
-  .contact-info{
+  .edu-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:24px 28px;
     margin-top:20px;
+  }
+  .edu-card h3{font-size:1.15rem;}
+  .edu-card span{
+    color:var(--accent);
+    font-size:0.95rem;
+    display:block;
+    margin-top:4px;
+  }
+
+  .skill-list{
     display:flex;
-    flex-direction:column;
+    flex-wrap:wrap;
     gap:12px;
+    margin-top:20px;
+  }
+  .skill-list span{
+    border:1px solid var(--border);
+    background:var(--panel);
+    padding:8px 18px;
+    border-radius:30px;
+    font-size:0.9rem;
+    color:var(--ink);
+  }
+
+  .contact-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:30px;
+    margin-top:20px;
+  }
+  .contact-card p{
+    margin:8px 0;
     color:var(--muted);
   }
-  .contact-info a{color:var(--accent2);}
+  .contact-card a{color:var(--accent);}
 
   footer{
     text-align:center;
     padding:30px;
     color:var(--muted);
-    font-size:0.9rem;
-    border-top:1px solid rgba(255,255,255,0.05);
+    font-size:0.85rem;
+    border-top:1px solid var(--border);
+    margin-left:280px;
   }
 
   /* RESPONSIVE */
-  @media (max-width:768px){
-    nav ul{
-      position:fixed;
-      top:70px;right:0;
-      flex-direction:column;
-      background:var(--bg-alt);
-      width:200px;
-      padding:20px;
-      gap:18px;
-      transform:translateX(100%);
+  @media (max-width:900px){
+    .sidebar{
+      transform:translateX(-100%);
       transition:transform 0.3s;
-      border-radius:0 0 0 12px;
+      z-index:1000;
+      width:260px;
     }
-    nav ul.active{transform:translateX(0);}
-    .menu-toggle{display:flex;}
-    .about-grid{grid-template-columns:1fr;}
+    .sidebar.active{transform:translateX(0);}
+    .content{margin-left:0;padding:60px 6%;}
+    footer{margin-left:0;}
+    .menu-toggle{display:block;}
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">Himal.</div>
+<button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('active')">☰</button>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <h1>Himal Acharya</h1>
+    <p>BITM Student</p>
+  </div>
   <nav>
-    <ul id="navMenu">
+    <ul>
+      <li><a href="#home">Home</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
-  <div class="menu-toggle" onclick="document.getElementById('navMenu').classList.toggle('active')">
-    <span></span><span></span><span></span>
+  <div class="sidebar-contact">
+    <div>📧 <a href="mailto:acharyahimal864@gmail.com">acharyahimal864@gmail.com</a></div>
+    <div>📞 9862742006</div>
   </div>
-</header>
+</aside>
 
-<section class="hero">
-  <h1>Hi, I'm <span>Himal Acharya</span></h1>
-  <p>A motivated and detail-oriented individual pursuing BIM, passionate about building clean and functional digital experiences.</p>
-  <a href="#contact" class="btn">Get In Touch</a>
-</section>
+<main class="content">
 
-<section id="about">
-  <h2 class="section-title">About <span>Me</span></h2>
-  <div class="about-grid">
-    <div class="about-card">
-      <h3>Who I Am</h3>
-      <p>I'm Himal Acharya, a BIM student with a strong interest in technology, design, and problem-solving. I enjoy learning new things and applying them to real-world projects.</p>
+  <section class="block intro-block" id="home">
+    <h2>Himal Acharya</h2>
+    <p class="role">Bachelor in Information technology and Management (BITM) Student</p>
+    <p class="lead">Welcome to my personal portfolio. I'm currently studying BITM and building a strong foundation in management and information technology, with a growing interest in web development.</p>
+  </section>
+
+  <section class="block" id="about">
+    <h2>About</h2>
+    <p class="lead">I'm Himal Acharya, currently pursuing my Bachelor's degree in Information Technology and Management. I completed my +2 in Science from Shree Padma Secondary School, where I developed strong analytical and organizational skills. I enjoy exploring new subjects, staying disciplined in my studies, and working toward long-term goals with patience.</p>
+  </section>
+
+  <section class="block" id="education">
+    <h2>Education</h2>
+    <div class="edu-card">
+      <h3>Bachelor in Information technology and Management (BITM)</h3>
+      <span>IMS College</span>
     </div>
-    <div class="about-card">
-      <h3>What I Value</h3>
-      <p>Consistency, curiosity, and continuous improvement. I believe good work comes from patience and attention to detail.</p>
+    <div class="edu-card">
+      <h3>+2 Diploma in civil Engineering</h3>
+      <span>Shree Padma Secondary School</span>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="education">
-  <h2 class="section-title">My <span>Education</span></h2>
-  <div class="timeline">
-    <div class="timeline-item">
-      <h3>Bachelor in Information Management (BIM)</h3>
-      <p>IMS College</p>
+  <section class="block" id="skills">
+    <h2>Skills</h2>
+    <div class="skill-list">
+      <span>HTML5</span>
+      <span>CSS3</span>
+      <span>Management</span>
+      <span>Analytical Thinking</span>
+      <span>Communication</span>
+      <span>Adaptability</span>
     </div>
-    <div class="timeline-item">
-      <h3>+2 Diploma in Civil Engineering</h3>
-      <p>Shree Padma Secondary School</p>
+  </section>
+
+  <section class="block" id="contact">
+    <h2>Contact</h2>
+    <div class="contact-card">
+      <p>Name: Himal Acharya</p>
+      <p>Email: <a href="mailto:acharyahimal864@gmail.com">acharyahimal864@gmail.com</a></p>
+      <p>Contact: 9862742006</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="skills">
-  <h2 class="section-title">My <span>Skills</span></h2>
-  <div class="skills-grid">
-    <div class="skill-card">HTML5</div>
-    <div class="skill-card">CSS3</div>
-    <div class="skill-card">Problem Solving</div>
-    <div class="skill-card">Teamwork</div>
-    <div class="skill-card">Communication</div>
-    <div class="skill-card">Time Management</div>
-  </div>
-</section>
+</main>
 
-<section id="contact">
-  <h2 class="section-title">Get In <span>Touch</span></h2>
-  <div class="contact-box">
-    <p>Feel free to reach out for collaboration or any opportunities.</p>
-    <div class="contact-info">
-      <span>📧 Email: <a href="mailto:acharyahimal864@gmail.com">acharyahimal864@gmail.com</a></span>
-      <span>📞 Contact: 9862742006</span>
-    </div>
-  </div>
-</section>
-
-<footer>
-  &copy; 2026 Himal Acharya. All rights reserved.
-</footer>
+<footer>&copy; 2026 Himal Acharya. All rights reserved.</footer>
 
 </body>
 </html>
